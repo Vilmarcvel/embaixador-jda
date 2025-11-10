@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa Embaixador - Jogador de Aluguel</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: radial-gradient(circle at top, #c10000, #000);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 2rem;
+    }
+    header img {
+      width: 120px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    form {
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 0.5rem 0;
+      border: none;
+      border-radius: 8px;
+    }
+    button {
+      background: #ff0000;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e10000;
+    }
+    footer {
+      margin-top: 3rem;
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo-jogador-de-aluguel.png" alt="Logo Jogador de Aluguel" />
+    <h1>Programa Embaixador</h1>
+    <p>Indique o aplicativo para seus amigos e ganhe destaque na sua região!  
+       Cada novo cadastro feito pelo seu link soma pontos no ranking dos embaixadores.</p>
+  </header>
+
+  <form id="formEmbaixador">
+    <input type="text" id="nome" placeholder="Seu nome completo" required />
+    <input type="email" id="email" placeholder="Seu e-mail" required />
+    <button type="submit">Quero ser Embaixador</button>
+  </form>
+
+  <footer>
+    <p>© Jogador de Aluguel - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('formEmbaixador');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const res = await fetch('/api/registrar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, email })
+      });
+      const data = await res.json();
+      alert(`Seu link exclusivo foi criado!\n\n${data.link}\n\nCompartilhe com seus amigos!`);
+    });
+  </script>
+</body>
+</html>
